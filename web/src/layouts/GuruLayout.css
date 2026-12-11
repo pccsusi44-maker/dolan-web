@@ -1,0 +1,249 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.guru-container {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f7fb;
+  color: #26324b;
+  font-family: Arial, sans-serif;
+}
+
+.guru-sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background: #ffffff;
+  border-right: 1px solid #e8ebf2;
+  padding: 25px 17px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.guru-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 45px;
+}
+
+.guru-brand-icon {
+  width: 45px;
+  height: 45px;
+  background: #e9eaff;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+}
+
+.guru-brand h2 {
+  margin: 0;
+  font-size: 22px;
+  color: #4f46e5;
+}
+
+.guru-brand span {
+  font-size: 11px;
+  color: #8991a5;
+}
+
+.guru-menu-title {
+  font-size: 11px;
+  font-weight: bold;
+  color: #9ca3b3;
+  margin: 0 0 14px 12px;
+  letter-spacing: 1px;
+}
+
+.guru-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.guru-menu {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px;
+  border-radius: 10px;
+  color: #69738a;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.guru-menu:hover {
+  background: #f1f1ff;
+  color: #4f46e5;
+}
+
+.guru-menu.active {
+  background: #eeeeff;
+  color: #4f46e5;
+  font-weight: bold;
+}
+
+.guru-sidebar-bottom {
+  margin-top: auto;
+  border-top: 1px solid #edf0f5;
+  padding-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.guru-avatar {
+  width: 40px;
+  height: 40px;
+  background: #4f46e5;
+  color: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.guru-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.guru-profile span {
+  font-size: 11px;
+  color: #9ca3b3;
+}
+
+.guru-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.guru-topbar {
+  min-height: 90px;
+  background: white;
+  border-bottom: 1px solid #e8ebf2;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.guru-topbar h3 {
+  margin: 0 0 7px;
+  font-size: 20px;
+}
+
+.guru-topbar p {
+  margin: 0;
+  font-size: 13px;
+  color: #8991a5;
+}
+
+.guru-arena-button {
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 17px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.guru-arena-button:hover {
+  background: #3730a3;
+}
+
+.guru-content {
+  padding: 30px;
+}
+
+@media (max-width: 700px) {
+  .guru-sidebar {
+    width: 75px;
+    padding: 15px 8px;
+  }
+
+  .guru-brand {
+    justify-content: center;
+  }
+
+  .guru-brand div:last-child,
+  .guru-menu-title,
+  .guru-menu:not(.active) {
+    display: none;
+  }
+
+  .guru-menu {
+    justify-content: center;
+    font-size: 0;
+  }
+
+  .guru-sidebar-bottom {
+    justify-content: center;
+  }
+
+  .guru-profile {
+    display: none;
+  }
+
+  .guru-topbar {
+    padding: 15px;
+  }
+
+  .guru-content {
+    padding: 15px;
+  }
+}
+
+/* HALAMAN KONTEN */
+.page-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: #26324b;
+}
+
+.page-heading {
+  margin-bottom: 28px;
+}
+
+.page-heading h1 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #26324b;
+  margin-bottom: 5px;
+}
+
+.page-heading p {
+  font-size: 14px;
+  color: #8991a5;
+}
+
+.page-body {
+  width: 100%;
+}
+
+.page-body a {
+  color: #4f46e5;
+}
+
+.page-body button {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 18px;
+  background: #4f46e5;
+  color: white;
+  font-weight: 600;
+}
+
+.page-body button:hover {
+  background: #3730a3;
+}
