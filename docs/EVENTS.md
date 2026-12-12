@@ -1,70 +1,35 @@
+# RANCANGAN REALTIME EVENTS DOLAN
 
-# DOKUMENTASI REALTIME EVENTS DOLAN
+## 1. Status dokumen
 
-## 1. Deskripsi
+Dokumen ini adalah rancangan komunikasi realtime antara dashboard guru, smartboard, dan aplikasi siswa. Event di bawah **belum diimplementasikan dan belum diuji dengan Socket.IO**. Dokumen ini menjadi acuan saat tahap realtime dikerjakan.
 
-Realtime Events merupakan komunikasi langsung antara guru, smartboard, dan siswa ketika permainan berlangsung.
+## 2. Daftar event yang direncanakan
 
-DOLAN menggunakan Socket.IO untuk mendukung komunikasi realtime sehingga informasi permainan dapat diterima oleh pengguna tanpa harus memuat ulang halaman.
-
-## 2. Daftar Event
-
-| Nama Event | Arah Komunikasi | Fungsi |
+| Nama event | Arah komunikasi | Fungsi |
 |---|---|---|
-| gabung-room | Client ke Server | Pengguna bergabung ke ruang permainan |
-| siswa-gabung | Server ke Client | Memberitahukan siswa yang bergabung |
-| mulai-game | Client ke Server | Guru memulai permainan |
-| game-dimulai | Server ke Client | Memberitahukan permainan telah dimulai |
-| tampil-soal | Server ke Client | Menampilkan soal pada smartboard dan siswa |
-| kirim-jawaban | Client ke Server | Siswa mengirimkan jawaban |
-| hasil-jawaban | Server ke Client | Mengirimkan hasil pemeriksaan jawaban |
-| update-skor | Server ke Client | Memperbarui skor permainan |
-| selesai-game | Client ke Server | Guru mengakhiri permainan |
-| game-selesai | Server ke Client | Memberitahukan permainan telah selesai |
+| `gabung-room` | Client → Server | Pengguna meminta bergabung ke ruang permainan |
+| `siswa-gabung` | Server → Client | Memberitahukan siswa yang bergabung |
+| `mulai-game` | Client → Server | Guru memulai permainan |
+| `game-dimulai` | Server → Client | Memberitahukan permainan dimulai |
+| `tampil-soal` | Server → Client | Mengirim soal aktif tanpa kunci jawaban |
+| `kirim-jawaban` | Client → Server | Siswa mengirim jawaban |
+| `hasil-jawaban` | Server → Client | Mengirim hasil pemeriksaan jawaban |
+| `update-skor` | Server → Client | Memperbarui skor siswa/tim |
+| `selesai-game` | Client → Server | Guru mengakhiri permainan |
+| `game-selesai` | Server → Client | Memberitahukan permainan berakhir |
 
-## 3. Penjelasan Event
+## 3. Alur komunikasi yang direncanakan
 
-### 3.1 gabung-room
-Digunakan ketika siswa atau smartboard bergabung ke ruang permainan menggunakan kode room.
-
-### 3.2 siswa-gabung
-Digunakan untuk memberitahukan bahwa terdapat siswa baru yang masuk ke ruang permainan.
-
-### 3.3 mulai-game
-Digunakan oleh guru untuk memulai permainan.
-
-### 3.4 game-dimulai
-Memberitahukan kepada seluruh pengguna bahwa permainan sudah dimulai.
-
-### 3.5 tampil-soal
-Mengirimkan informasi soal yang harus dikerjakan oleh siswa.
-
-### 3.6 kirim-jawaban
-Digunakan oleh siswa untuk mengirimkan jawaban soal.
-
-### 3.7 hasil-jawaban
-Mengirimkan informasi apakah jawaban siswa benar atau salah.
-
-### 3.8 update-skor
-Digunakan untuk memperbarui skor siswa atau kelompok selama permainan berlangsung.
-
-### 3.9 selesai-game
-Digunakan oleh guru untuk mengakhiri permainan.
-
-### 3.10 game-selesai
-Memberitahukan kepada seluruh pengguna bahwa permainan telah berakhir.
-
-## 4. Alur Komunikasi
-
-1. Guru membuat sesi permainan.
+1. Guru membuat sesi melalui REST API.
 2. Siswa bergabung menggunakan kode room.
-3. Guru memulai permainan.
-4. Soal dikirimkan kepada smartboard dan siswa.
-5. Siswa mengirimkan jawaban.
-6. Sistem memproses jawaban dan memperbarui skor.
+3. Guru memulai permainan dari dashboard.
+4. Server mengirim soal ke peserta sesi dan smartboard.
+5. Siswa mengirim jawaban.
+6. Server memeriksa jawaban dan memperbarui skor.
 7. Guru mengakhiri permainan.
-8. Hasil permainan ditampilkan.
+8. Hasil akhir ditampilkan.
 
-## 5. Catatan
+## 4. Catatan implementasi
 
-Dokumentasi ini merupakan rancangan event realtime. Implementasi dan pengujian menggunakan Socket.IO dilakukan pada tahap pengembangan realtime.
+Saat Socket.IO mulai diterapkan, setiap event harus memvalidasi identitas dan hak akses pengguna, memeriksa keanggotaan pada sesi, serta tidak pernah mengirimkan `is_kunci` kepada client siswa. Penyimpanan skor dan jawaban harus tetap konsisten dengan tabel `jawaban`, `peserta_sesi`, dan `petak_sawah`.

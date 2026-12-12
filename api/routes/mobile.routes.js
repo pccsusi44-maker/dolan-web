@@ -1,0 +1,14 @@
+const express = require("express");
+const router = express.Router();
+const authSiswa = require("../middleware/authSiswa");
+const { masuk, beranda, gabungSesi, daftarLatihan, mulaiLatihan, jawabLatihan, hasilLatihan, peringkat } = require("../controllers/mobile.controller");
+router.post("/masuk", masuk);
+router.use(authSiswa);
+router.get("/beranda", beranda);
+router.post("/sesi/gabung", gabungSesi);
+router.get("/latihan", daftarLatihan);
+router.post("/latihan/:kuisId/mulai", mulaiLatihan);
+router.post("/latihan/percobaan/:id/jawab", jawabLatihan);
+router.get("/latihan/percobaan/:id/hasil", hasilLatihan);
+router.get("/peringkat", peringkat);
+module.exports = router;

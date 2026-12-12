@@ -1,0 +1,11 @@
+const express = require("express");
+const router = express.Router();
+const authGuru = require("../middleware/authGuru");
+const { getSesi, getSesiById, createSesi, updateSesi, deleteSesi } = require("../controllers/sesi.controller");
+router.use(authGuru);
+router.get("/", getSesi);
+router.post("/", createSesi);
+router.get("/:id", getSesiById);
+router.put("/:id", updateSesi);
+router.delete("/:id", deleteSesi);
+module.exports = router;

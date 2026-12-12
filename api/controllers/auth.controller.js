@@ -104,7 +104,8 @@ exports.login = async (req, res) => {
         const token = jwt.sign(
             {
                 id: guru.id,
-                email: guru.email
+                email: guru.email,
+                role: "guru"
             },
             process.env.JWT_SECRET,
             { expiresIn: "1d" }
@@ -130,5 +131,27 @@ exports.login = async (req, res) => {
             pesan: "Login gagal.",
             detail: error.message
         });
+    }
+};
+
+
+// Pairing smartboard dengan kode pairing yang dibuat guru.
+exports.pairing = async (req, res) => {
+    try {
+        const { kode_pairing } = req.body;
+        if (!kode_pairing) return res.status(400).json({ data: null, pesan: "Kode pairing wajib diisi." });
+        const [rows] = await db.query(
+            `SELECT sb.id AS smartboard_id, sb.nama AS nama_smartboard, sb.guru_id,
+                    g.nama AS nama_guru, g.email
+             FROM smartboard sb JOIN guru g ON g.id=sb.guru_id WHERE sb.kode_pairing=?`,
+            [kode_pairing]
+        );
+        if (!rows.length) return res.status(401).json({ data: null, pesan: "Kode pairing tidak ditemukan." });
+        const device = rows[0];
+        const token = jwt.sign({ id: device.guru_id, smartboard_id: device.smartboard_id, role: "smartboard" }, process.env.JWT_SECRET, { expiresIn: "12h" });
+        await db.query("UPDATE smartboard SET terakhir_aktif=NOW() WHERE id=?", [device.smartboard_id]);
+        res.json({ data: { token, smartboard: { id: device.smartboard_id, nama: device.nama_smartboard }, guru: { id: device.guru_id, nama: device.nama_guru, email: device.email } }, pesan: "Smartboard berhasil dipasangkan." });
+    } catch (error) {
+        res.status(500).json({ data: null, pesan: "Pairing smartboard gagal.", detail: error.message });
     }
 };

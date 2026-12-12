@@ -19,6 +19,12 @@ function authGuru(req, res, next) {
             process.env.JWT_SECRET
         );
 
+        if (decoded.role && decoded.role !== "guru") {
+            return res.status(403).json({
+                data: null,
+                pesan: "Token ini bukan token guru."
+            });
+        }
         req.guru = decoded;
         next();
 
