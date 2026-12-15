@@ -1,6 +1,11 @@
 
 import { createBrowserRouter, Navigate } from "react-router-dom";
 const basename = import.meta.env.BASE_URL.replace(/\/$/, "");
+const redirect = sessionStorage.getItem("redirect");
+if (redirect) {
+  sessionStorage.removeItem("redirect");
+  window.history.replaceState(null, "", basename + redirect);
+}
 import GuruLayout from "./layouts/GuruLayout";
 import ArenaLayout from "./layouts/ArenaLayout";
 

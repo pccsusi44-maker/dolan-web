@@ -1,0 +1,19 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>DOLAN</title>
+    <script>
+      const path = window.location.pathname;
+      const base = "/dolan-web";
+      const route = path.startsWith(base)
+        ? path.slice(base.length)
+        : path;
+
+      sessionStorage.setItem("redirect", route);
+      window.location.replace(base + "/");
+    </script>
+  </head>
+  <body></body>
+</html>
