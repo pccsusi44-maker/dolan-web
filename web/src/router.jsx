@@ -1,6 +1,6 @@
 
 import { createBrowserRouter, Navigate } from "react-router-dom";
-
+const basename = import.meta.env.BASE_URL.replace(/\/$/, "");
 import GuruLayout from "./layouts/GuruLayout";
 import ArenaLayout from "./layouts/ArenaLayout";
 
@@ -47,7 +47,9 @@ const router = createBrowserRouter([
       { path: "speed/:kodeRoom", element: <SpeedClashPage /> },
       { path: "sawah/:kodeRoom", element: <RebutSawahPage /> },
     ],
-  },
-]);
+   },
+], {
+  basename: basename,
+});
 
 export default router;
